@@ -1,89 +1,193 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="container mt-4">
-    <div class="row">
-        <div class="col-12">
-            <h2 class="mb-4">My Orders</h2>
 
-            {% if orders %}
-                <div class="card shadow-sm">
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table table-hover align-middle">
-                                <thead class="table-dark">
-                                    <tr>
-                                        <th>Order ID</th>
-                                        <th>Date</th>
-                                        <th>Status</th>
-                                        <th>Total</th>
-                                        <th>Items</th>
-                                        <th>Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {% for order in orders %}
-                                    <tr>
-                                        <td>
-                                            <strong>#{{ order.id }}</strong>
-                                        </td>
+<style>
+    body {
+        background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+        min-height: 100vh;
+    }
 
-                                        <td>
-                                            {{ order.created_at|date:"d M Y" }}
-                                        </td>
+    .orders-title {
+        color: white;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 30px;
+    }
 
-                                        <td>
-                                            {% if order.status == "Pending" %}
-                                                <span class="badge bg-warning text-dark">
-                                                    {{ order.status }}
-                                                </span>
-                                            {% elif order.status == "Delivered" %}
-                                                <span class="badge bg-success">
-                                                    {{ order.status }}
-                                                </span>
-                                            {% elif order.status == "Cancelled" %}
-                                                <span class="badge bg-danger">
-                                                    {{ order.status }}
-                                                </span>
-                                            {% else %}
-                                                <span class="badge bg-primary">
-                                                    {{ order.status }}
-                                                </span>
-                                            {% endif %}
-                                        </td>
+    .orders-card {
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(12px);
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+    }
 
-                                        <td>
-                                            ₹{{ order.total_amount }}
-                                        </td>
+    .table {
+        color: white;
+        margin-bottom: 0;
+    }
 
-                                        <td>
-                                            {{ order.items.count }}
-                                        </td>
+    .table thead {
+        background: rgba(0, 0, 0, 0.4);
+    }
 
-                                        <td>
-                                            <a href="{% url 'order_detail' order.id %}"
-                                               class="btn btn-sm btn-outline-primary">
-                                                View
-                                            </a>
-                                        </td>
-                                    </tr>
-                                    {% endfor %}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
+    .table th {
+        border: none;
+        padding: 15px;
+    }
 
-            {% else %}
-                <div class="alert alert-info text-center">
-                    <h5>No Orders Found</h5>
-                    <p>You haven't placed any orders yet.</p>
-                    <a href="{% url 'home' %}" class="btn btn-primary">
-                        Continue Shopping
-                    </a>
-                </div>
-            {% endif %}
+    .table td {
+        border-color: rgba(255, 255, 255, 0.1);
+        padding: 15px;
+    }
+
+    .table tbody tr:hover {
+        background: rgba(255, 255, 255, 0.08);
+        transition: 0.3s;
+    }
+
+    .btn-view {
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+    .empty-orders {
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(12px);
+        border: none;
+        border-radius: 20px;
+        color: white;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .empty-orders h5 {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    .shop-btn {
+        margin-top: 15px;
+        border-radius: 10px;
+        padding: 10px 25px;
+        font-weight: bold;
+    }
+</style>
+
+<div class="container py-5">
+
+    <h2 class="orders-title">
+        📦 My Orders
+    </h2>
+
+    {% if orders %}
+
+    <div class="card orders-card">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Total Amount</th>
+                            <th>Items</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for order in orders %}
+
+                        <tr>
+
+                            <td>
+                                <strong>#{{ order.id }}</strong>
+                            </td>
+
+                            <td>
+                                {{ order.created_at|date:"d M Y" }}
+                            </td>
+
+                            <td>
+                                {% if order.status == "Pending" %}
+                                <span class="badge bg-warning text-dark">
+                                    {{ order.status }}
+                                </span>
+
+                                {% elif order.status == "Delivered" %}
+                                <span class="badge bg-success">
+                                    {{ order.status }}
+                                </span>
+
+                                {% elif order.status == "Cancelled" %}
+                                <span class="badge bg-danger">
+                                    {{ order.status }}
+                                </span>
+
+                                {% else %}
+                                <span class="badge bg-primary">
+                                    {{ order.status }}
+                                </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                ₹{{ order.total_amount }}
+                            </td>
+
+                            <td>
+                                {{ order.items.count }}
+                            </td>
+
+                            <td>
+                                <a href="{% url 'order_detail' order.id %}"
+                                    class="btn btn-outline-info btn-sm btn-view">
+                                    View Details
+                                </a>
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
         </div>
+
     </div>
+
+    {% else %}
+
+    <div class="empty-orders">
+
+        <h5>📭 No Orders Found</h5>
+
+        <p>
+            You haven't placed any orders yet.
+        </p>
+
+        <a href="{% url 'home' %}" class="btn btn-primary shop-btn">
+            Continue Shopping
+        </a>
+
+    </div>
+
+    {% endif %}
+
 </div>
+
 {% endblock %}
