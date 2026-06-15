@@ -285,7 +285,7 @@ http://127.0.0.1:8000
 
 ## Registration Page
 
-![Registration Page](screenshots/createAccount.png.png)
+![Registration Page](screenshots/createAccount.png)
 
 ## Login Page
 
